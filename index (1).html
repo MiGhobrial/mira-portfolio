@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mira Ghobrial — Data Engineer</title>
+<meta name="description" content="Mira Ghobrial — Data Engineer specialising in Azure pipelines, ETL/ELT, data migration and analytics reporting.">
+<meta property="og:title" content="Mira Ghobrial — Data Engineer">
+<meta property="og:description" content="Azure data pipelines, ETL/ELT migration, and analytics dashboards.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%230A0E14%22/><circle cx=%2250%22 cy=%2250%22 r=%2218%22 fill=%22%2300E5C7%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14;
+  --surface:#11161f;
+  --surface-2:#161c27;
+  --line:#222a37;
+  --text:#e8ecf1;
+  --muted:#8a93a6;
+  --teal:#00e5c7;
+  --teal-dim:#0a3d38;
+  --amber:#ff9f5a;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em;}
+a{color:inherit; text-decoration:none;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+section{position:relative; padding:120px 0;}
+::selection{background:var(--teal); color:#06110f;}
+
+/* background atmosphere */
+.aurora{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(600px 400px at 15% 10%, rgba(0,229,199,0.10), transparent 60%),
+    radial-gradient(700px 500px at 85% 30%, rgba(255,159,90,0.07), transparent 60%),
+    radial-gradient(900px 600px at 50% 90%, rgba(0,229,199,0.06), transparent 60%);
+}
+.grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* pipeline spine — the signature element */
+#spine{
+  position:fixed; left:50%; top:0; width:2px; height:100%;
+  transform:translateX(-50%); z-index:2; pointer-events:none;
+}
+#spine svg{position:absolute; left:50%; top:0; transform:translateX(-50%); height:100%; width:2px; overflow:visible;}
+#spine path{fill:none; stroke:var(--line); stroke-width:2;}
+#spine .fill{stroke:var(--teal); stroke-dasharray:1 1; filter:drop-shadow(0 0 6px rgba(0,229,199,0.6));}
+
+/* nav */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 28px; backdrop-filter:blur(10px);
+  background:rgba(10,14,20,0.6); border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+nav.scrolled{border-bottom-color:var(--line);}
+.brand{font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; display:flex; align-items:center; gap:8px;}
+.brand .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); box-shadow:0 0 10px var(--teal);}
+.navlinks{display:flex; gap:30px; font-size:0.88rem; color:var(--muted);}
+.navlinks a{transition:color .2s;}
+.navlinks a:hover{color:var(--teal);}
+.navcta{display:flex; align-items:center; gap:14px;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 20px; border-radius:999px; font-size:0.85rem; font-weight:500;
+  border:1px solid var(--line); transition:all .25s;
+}
+.btn-primary{background:var(--teal); color:#06110f; border-color:var(--teal);}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,229,199,0.25);}
+.btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+#menuToggle{display:none; background:none; border:none; color:var(--text); font-size:1.4rem;}
+
+/* hero */
+.hero{min-height:100vh; display:flex; align-items:center; padding-top:100px;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal);
+  border:1px solid var(--teal-dim); background:rgba(0,229,199,0.06);
+  padding:6px 14px; border-radius:999px; margin-bottom:28px;
+}
+.eyebrow .pulse{width:6px; height:6px; border-radius:50%; background:var(--teal); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{
+  font-size:clamp(2.6rem,6vw,4.6rem); line-height:1.05; max-width:920px;
+  font-weight:600;
+}
+.hero h1 .accent{color:var(--teal); font-style:italic; font-weight:500;}
+.hero p.lead{
+  margin-top:26px; max-width:620px; font-size:1.12rem; color:var(--muted);
+}
+.hero .actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:38px;}
+.stats{display:flex; gap:48px; margin-top:80px; flex-wrap:wrap;}
+.stat .num{font-family:'Fraunces',serif; font-size:2.2rem; font-weight:600; color:var(--text);}
+.stat .num .suffix{color:var(--teal);}
+.stat .label{font-size:0.82rem; color:var(--muted); margin-top:4px;}
+
+/* section headers */
+.section-head{margin-bottom:60px; max-width:680px;}
+.section-tag{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); margin-bottom:14px; display:block;}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);}
+.section-head p{color:var(--muted); margin-top:14px; font-size:1.02rem;}
+
+/* about */
+.about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:start;}
+.about-text p{color:var(--muted); margin-bottom:18px; font-size:1.02rem;}
+.about-text strong{color:var(--text); font-weight:600;}
+.facts{display:grid; gap:18px;}
+.fact{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px;
+}
+.fact .k{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
+.fact .v{margin-top:6px; font-size:0.98rem;}
+
+/* timeline (experience) */
+.timeline{position:relative; padding-left:40px; border-left:1px solid var(--line);}
+.tl-item{position:relative; padding-bottom:56px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute; left:-46px; top:4px; width:12px; height:12px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--teal); box-shadow:0 0 0 4px rgba(0,229,199,0.08);
+}
+.tl-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; justify-content:space-between;}
+.tl-role{font-size:1.25rem; font-weight:600; font-family:'Fraunces',serif;}
+.tl-date{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted);}
+.tl-org{color:var(--teal); font-size:0.95rem; margin-top:2px;}
+.tl-list{margin-top:16px; display:grid; gap:10px;}
+.tl-list li{list-style:none; color:var(--muted); font-size:0.96rem; padding-left:20px; position:relative;}
+.tl-list li::before{content:"→"; position:absolute; left:0; color:var(--teal);}
+.tl-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.tag{
+  font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted);
+  border:1px solid var(--line); padding:4px 10px; border-radius:6px;
+}
+
+/* projects */
+.proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.proj-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:30px; transition:transform .3s, border-color .3s;
+  display:flex; flex-direction:column;
+}
+.proj-card:hover{transform:translateY(-4px); border-color:var(--teal-dim);}
+.proj-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+.proj-icon{
+  width:42px; height:42px; border-radius:10px; background:var(--teal-dim);
+  display:flex; align-items:center; justify-content:center; color:var(--teal); font-size:1.2rem;
+}
+.proj-status{font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--amber); border:1px solid rgba(255,159,90,0.3); padding:3px 9px; border-radius:999px;}
+.proj-card h3{font-size:1.2rem; margin-bottom:10px;}
+.proj-card p{color:var(--muted); font-size:0.94rem; flex-grow:1;}
+.proj-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;}
+
+/* skills */
+.skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.skill-cat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px;}
+.skill-cat h4{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:18px;}
+.skill-row{margin-bottom:14px;}
+.skill-row:last-child{margin-bottom:0;}
+.skill-row .lbl{display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:6px;}
+.skill-row .lbl span:last-child{color:var(--muted);}
+.skill-bar{height:5px; border-radius:3px; background:var(--surface-2); overflow:hidden;}
+.skill-bar i{display:block; height:100%; background:linear-gradient(90deg,var(--teal),var(--amber)); width:0; border-radius:3px; transition:width 1.2s cubic-bezier(.2,.8,.2,1);}
+
+/* education / certs */
+.edu-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+.edu-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px;}
+.edu-card h3{font-size:1.1rem; margin-bottom:6px;}
+.edu-card .sub{color:var(--teal); font-size:0.88rem; margin-bottom:14px;}
+.cert-list{display:grid; gap:10px;}
+.cert-list li{list-style:none; font-size:0.92rem; color:var(--muted); display:flex; align-items:center; gap:10px;}
+.cert-list li::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--teal); flex-shrink:0;}
+
+/* contact */
+.contact-box{
+  background:linear-gradient(135deg, var(--surface), var(--surface-2));
+  border:1px solid var(--line); border-radius:24px; padding:64px;
+  display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center;
+}
+.contact-box h2{font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:14px;}
+.contact-box p{color:var(--muted); max-width:480px;}
+.contact-links{display:flex; flex-direction:column; gap:14px;}
+.contact-links a{
+  display:flex; align-items:center; gap:12px; font-size:0.95rem;
+  padding:12px 18px; border:1px solid var(--line); border-radius:10px; transition:all .25s;
+}
+.contact-links a:hover{border-color:var(--teal); color:var(--teal); transform:translateX(4px);}
+
+footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:0.85rem;}
+
+/* reveal on scroll */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* scroll progress */
+#progress{position:fixed; top:0; left:0; height:3px; background:var(--teal); z-index:60; width:0%; box-shadow:0 0 8px var(--teal);}
+
+/* back to top */
+#toTop{
+  position:fixed; bottom:28px; right:28px; width:46px; height:46px; border-radius:50%;
+  background:var(--surface); border:1px solid var(--line); color:var(--teal);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:50;
+}
+#toTop.show{opacity:1; pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);}
+
+@media (max-width:880px){
+  .navlinks, .navcta .btn-ghost{display:none;}
+  #menuToggle{display:block;}
+  .about-grid, .proj-grid, .skills-grid, .edu-grid{grid-template-columns:1fr;}
+  .contact-box{grid-template-columns:1fr; padding:36px; text-align:left;}
+  #spine{display:none;}
+  .stats{gap:30px;}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="grain"></div>
+<div id="progress"></div>
+
+<div id="spine">
+  <svg preserveAspectRatio="none" viewBox="0 0 2 1000">
+    <path d="M1,0 L1,1000"/>
+    <path class="fill" id="spineFill" d="M1,0 L1,1000"/>
+  </svg>
+</div>
+
+<nav id="nav">
+  <div class="brand"><span class="dot"></span>Mira Ghobrial</div>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="navcta">
+    <a class="btn btn-ghost" href="#contact">Contact</a>
+    <a class="btn btn-primary" href="mailto:miraaghobrial@gmail.com">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div>
+    <div class="eyebrow"><span class="pulse"></span>Available for new opportunities</div>
+    <h1>Data pipelines that move <span class="accent">fast</span>, stay <span class="accent">accurate</span>, and never wake anyone up.</h1>
+    <p class="lead">I'm Mira — a Data Engineer based in the West Midlands, UK. I design ETL/ELT pipelines, migrate legacy systems to the cloud, and build the dashboards that turn raw data into decisions, using Python, SQL, Azure and PySpark.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">View Projects ↓</a>
+      <a class="btn btn-ghost" href="#contact">Contact Me</a>
+      <a class="btn btn-ghost" href="https://github.com/MiGhobrial" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/mira-ghobrial" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" data-count="3">0<span class="suffix">+</span></div><div class="label">Years' Experience</div></div>
+      <div class="stat"><div class="num" data-count="30">0<span class="suffix">%</span></div><div class="label">Pipeline Runtime Cut</div></div>
+      <div class="stat"><div class="num" data-count="5">0</div><div class="label">Certifications</div></div>
+      <div class="stat"><div class="num" data-count="2">0</div><div class="label">Languages Spoken</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-tag">// 01 — About</span>
+        <h2 style="margin-bottom:24px;">From legacy systems to the cloud, and everywhere in between.</h2>
+        <p>I graduated <strong>top 5% of my class</strong> with a B.Sc. in Computer Science from Modern Academy for Computer Science & IT, Egypt, then spent close to three years at <strong>Citibank (CIB Egypt)</strong> as a Data Engineer — building ADF pipelines, leading a legacy-to-cloud migration, and developing the KPI dashboards senior leadership relied on for decision-making.</p>
+        <p>Since moving to the UK, I've been working part-time as a Software Developer at <strong>Alpha Health Tech</strong>, where I build healthcare data pipelines and analytics reporting, alongside freelance web and data work for UK pharmacy clients.</p>
+        <p>I like the unglamorous parts of the job: tracing why a load failed at 2am, tidying a schema nobody's touched in years, and writing the documentation that makes the next migration easier than this one. Bilingual in English and Arabic, and currently based in the West Midlands.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><div class="k">Location</div><div class="v">West Midlands, UK</div></div>
+        <div class="fact"><div class="k">Right to Work</div><div class="v">UK, until Aug 2028 — no sponsorship needed</div></div>
+        <div class="fact"><div class="k">Core Stack</div><div class="v">Python · SQL · Azure (ADF, Databricks, ADLS Gen2) · PySpark</div></div>
+        <div class="fact"><div class="k">Languages</div><div class="v">English & Arabic (fluent)</div></div>
+        <div class="fact"><div class="k">Clearance</div><div class="v">5+ years UK residency — eligible for SC Clearance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 02 — Experience</span>
+      <h2>Where the pipelines were built</h2>
+      <p>Three years moving from financial services into healthcare data — same discipline, different domain.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head"><span class="tl-role">Software Developer</span><span class="tl-date">Apr 2025 — Present</span></div>
+        <div class="tl-org">Alpha Health Tech · West Midlands, UK (Part-time)</div>
+        <ul class="tl-list">
+          <li>Built and maintained pipelines migrating legacy pharmacy and healthcare data into a cloud platform.</li>
+          <li>Cleaned and processed datasets from multiple healthcare sources to support analytics and reporting.</li>
+          <li>Built internal dashboards with Python, Streamlit, Power BI and Looker Studio for technical and operational stakeholders.</li>
+          <li>Automated recurring data workflows in Python, reducing manual processing steps.</li>
+        </ul>
+        <div class="tl-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Azure</span><span class="tag">Streamlit</span><span class="tag">Power BI</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head"><span class="tl-role">Data Engineer</span><span class="tl-date">Sep 2022 — Mar 2025</span></div>
+        <div class="tl-org">Citibank (CIB Egypt)</div>
+        <ul class="tl-list">
+          <li>Designed and maintained enterprise-scale ETL pipelines using Azure Data Factory, processing financial records across multiple source systems.</li>
+          <li>Developed Azure Databricks PySpark notebooks for large-scale distributed processing, applying medallion architecture (Bronze/Silver/Gold).</li>
+          <li>Reduced pipeline runtime by <strong>30%</strong> through SQL query optimisation, partition tuning and cluster configuration.</li>
+          <li>Built KPI dashboards and management reporting used directly by senior leadership.</li>
+          <li>Led a legacy-to-cloud data migration, including schema analysis, transformation mapping and validation frameworks.</li>
+        </ul>
+        <div class="tl-tags"><span class="tag">Azure Data Factory</span><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">SQL Server</span><span class="tag">Power BI</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head"><span class="tl-role">Freelance Data & Web Developer</span><span class="tl-date">2023 — Present</span></div>
+        <div class="tl-org">Self-employed · UK Pharmacy & Healthcare Clients</div>
+        <ul class="tl-list">
+          <li>Built Python data pipelines and Streamlit dashboards, applying statistical analysis to uncover patterns in client booking data.</li>
+          <li>Identified process improvements that contributed to a 27% increase in online bookings for one pharmacy client.</li>
+          <li>Delivered WordPress and Odoo customisations for healthcare and retail clients alongside the data work.</li>
+        </ul>
+        <div class="tl-tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">WordPress</span><span class="tag">Odoo</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-head"><span class="tl-role">IT Help Desk Intern</span><span class="tl-date">Jul 2022 — Sep 2022</span></div>
+        <div class="tl-org">Credit Agricole Bank, Egypt</div>
+        <ul class="tl-list">
+          <li>Supported the internal data team analysing legacy structures and writing SQL for extraction and transformation tasks.</li>
+          <li>Gained early exposure to enterprise IT infrastructure within a regulated banking environment.</li>
+        </ul>
+        <div class="tl-tags"><span class="tag">SQL</span><span class="tag">Data Profiling</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 03 — Projects</span>
+      <h2>Selected work</h2>
+      <p>Real engagements from financial services, healthcare, and freelance client work.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-top"><div class="proj-icon">⚙</div><span class="proj-status">Production</span></div>
+        <h3>ETL Pipeline Optimisation</h3>
+        <p>Redesigned a critical Azure Data Factory pipeline at Citibank handling daily financial transaction data, introducing partition-aware PySpark transformations. Cut end-to-end runtime by 30%, giving downstream analytics teams earlier access to data.</p>
+        <div class="proj-tags"><span class="tag">Azure Data Factory</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top"><div class="proj-icon">🏥</div><span class="proj-status">Production</span></div>
+        <h3>Healthcare Data Migration</h3>
+        <p>Migrated legacy pharmacy data into a cloud platform at Alpha Health Tech — schema analysis, transformation rules and validation, supporting analytics and automated reporting across multiple healthcare data sources.</p>
+        <div class="proj-tags"><span class="tag">Azure</span><span class="tag">Python</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top"><div class="proj-icon">📊</div><span class="proj-status">Production</span></div>
+        <h3>KPI & Reporting Dashboards</h3>
+        <p>Built dashboards used directly by senior leadership at Citibank, and internal reporting tools at Alpha Health Tech — combining Power BI, Streamlit and Looker Studio to turn raw operational data into decisions.</p>
+        <div class="proj-tags"><span class="tag">Power BI</span><span class="tag">Streamlit</span><span class="tag">Looker Studio</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top"><div class="proj-icon">💊</div><span class="proj-status">Client</span></div>
+        <h3>Pharmacy Booking Analytics</h3>
+        <p>Analysed booking funnel data for an independent UK pharmacy client and recommended changes that drove a 27% increase in online bookings, alongside a custom dashboard to track ongoing performance.</p>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Data Analysis</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top"><div class="proj-icon">🗃</div><span class="proj-status">Portfolio</span></div>
+        <h3>Azure Data Lake Architecture</h3>
+        <p>Personal project applying medallion architecture (Bronze/Silver/Gold) over Azure Databricks and Delta Lake, exploring incremental loads, partition strategy and data quality validation at lake scale.</p>
+        <div class="proj-tags"><span class="tag">Databricks</span><span class="tag">Delta Lake</span><span class="tag">PySpark</span></div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top"><div class="proj-icon">🌐</div><span class="proj-status">Client</span></div>
+        <h3>Healthcare Site Builds & Automation</h3>
+        <p>WordPress builds and fixes, and Odoo configuration (product imports, custom modules) for healthcare and retail clients alongside core data engineering work.</p>
+        <div class="proj-tags"><span class="tag">WordPress</span><span class="tag">Odoo</span><span class="tag">PHP</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 04 — Skills</span>
+      <h2>Tools of the trade</h2>
+      <p>Built up across financial services and healthcare data engineering.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <h4>Languages & Core</h4>
+        <div class="skill-row"><div class="lbl"><span>Python</span><span>Advanced</span></div><div class="skill-bar"><i data-w="92"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>SQL</span><span>Advanced</span></div><div class="skill-bar"><i data-w="90"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>PySpark</span><span>Proficient</span></div><div class="skill-bar"><i data-w="78"></i></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h4>Cloud & Data Platforms</h4>
+        <div class="skill-row"><div class="lbl"><span>Azure (ADF, Databricks, ADLS Gen2)</span><span>Advanced</span></div><div class="skill-bar"><i data-w="88"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>AWS (S3)</span><span>Familiar</span></div><div class="skill-bar"><i data-w="40"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>SQL Server / Oracle</span><span>Proficient</span></div><div class="skill-bar"><i data-w="75"></i></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h4>BI & Reporting</h4>
+        <div class="skill-row"><div class="lbl"><span>Power BI</span><span>Advanced</span></div><div class="skill-bar"><i data-w="85"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Streamlit</span><span>Proficient</span></div><div class="skill-bar"><i data-w="80"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Looker Studio</span><span>Proficient</span></div><div class="skill-bar"><i data-w="72"></i></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h4>Web & Automation</h4>
+        <div class="skill-row"><div class="lbl"><span>WordPress</span><span>Proficient</span></div><div class="skill-bar"><i data-w="76"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Odoo</span><span>Proficient</span></div><div class="skill-bar"><i data-w="70"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Git</span><span>Proficient</span></div><div class="skill-bar"><i data-w="74"></i></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h4>Data Practice</h4>
+        <div class="skill-row"><div class="lbl"><span>ETL / ELT Pipeline Design</span><span>Advanced</span></div><div class="skill-bar"><i data-w="90"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Data Migration</span><span>Advanced</span></div><div class="skill-bar"><i data-w="88"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Data Quality & Validation</span><span>Proficient</span></div><div class="skill-bar"><i data-w="80"></i></div></div>
+      </div>
+      <div class="skill-cat reveal">
+        <h4>Ways of Working</h4>
+        <div class="skill-row"><div class="lbl"><span>AI-Assisted Development</span><span>Daily use</span></div><div class="skill-bar"><i data-w="85"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Stakeholder Communication</span><span>Strong</span></div><div class="skill-bar"><i data-w="86"></i></div></div>
+        <div class="skill-row"><div class="lbl"><span>Agile Collaboration</span><span>Proficient</span></div><div class="skill-bar"><i data-w="75"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 05 — Education & Certifications</span>
+      <h2>Foundation & continued learning</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <h3>B.Sc. Computer Science</h3>
+        <div class="sub">Modern Academy for Computer Science & IT, Egypt · Jul 2022</div>
+        <p style="color:var(--muted); font-size:0.92rem;">Graduated in the top 5% of class. Core modules: Database Systems, SQL & Relational Modelling, Data Warehousing & ETL, Software Engineering, Python, Computer Networks.</p>
+      </div>
+      <div class="edu-card reveal">
+        <h3>Certifications & Training</h3>
+        <ul class="cert-list" style="margin-top:14px;">
+          <li>NCFE Level 3 Certificate in Data — Netcom Training (Govt-funded)</li>
+          <li>Microsoft Azure for Data Engineering — Coursera</li>
+          <li>Python Project for Data Engineering — IBM</li>
+          <li>Google Data Analytics Fundamentals — Google</li>
+          <li>Power BI & Big Data — ITI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div>
+        <h2>Let's build something reliable.</h2>
+        <p>Open to Data Engineer, Software Developer, and ETL/Migration roles across the UK. Happy to work around your schedule for interviews.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:miraaghobrial@gmail.com">✉ miraaghobrial@gmail.com</a>
+        <a href="tel:+447429939100">☎ +44 7429 939100</a>
+        <a href="https://linkedin.com/in/mira-ghobrial" target="_blank" rel="noopener">in LinkedIn</a>
+        <a href="https://github.com/MiGhobrial" target="_blank" rel="noopener">⌥ GitHub</a>
+        <a href="#" id="cvDownload">⬇ Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Mira Ghobrial. Built with care, one pipeline at a time.</div>
+</footer>
+
+<div id="toTop">↑</div>
+
+<script>
+// nav scroll state + progress + spine fill
+const navEl = document.getElementById('nav');
+const progress = document.getElementById('progress');
+const spineFill = document.getElementById('spineFill');
+const toTop = document.getElementById('toTop');
+
+function onScroll(){
+  const scrolled = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (scrolled / max) * 100 : 0;
+  progress.style.width = pct + '%';
+  navEl.classList.toggle('scrolled', scrolled > 20);
+  toTop.classList.toggle('show', scrolled > 600);
+  if(spineFill){
+    const len = 1000;
+    spineFill.setAttribute('stroke-dasharray', (len*pct/100) + ' ' + len);
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+// reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// skill bars animate when visible
+const bars = document.querySelectorAll('.skill-bar i');
+const barIo = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.w + '%';
+      barIo.unobserve(e.target);
+    }
+  });
+},{threshold:0.4});
+bars.forEach(b=>barIo.observe(b));
+
+// animated stat counters
+const counters = document.querySelectorAll('.stat .num');
+const countIo = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el = e.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffixEl = el.querySelector('.suffix');
+      const suffix = suffixEl ? suffixEl.outerHTML : '';
+      let cur = 0;
+      const step = Math.max(1, Math.round(target/40));
+      const t = setInterval(()=>{
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(t); }
+        el.innerHTML = cur + suffix;
+      }, 30);
+      countIo.unobserve(el);
+    }
+  });
+},{threshold:0.6});
+counters.forEach(c=>countIo.observe(c));
+
+// mobile nav (simple toggle fallback — links still reachable via scroll)
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(ev){
+    const id = this.getAttribute('href');
+    if(id.length>1){
+      const target = document.querySelector(id);
+      if(target){
+        ev.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+  });
+});
+
+document.getElementById('cvDownload').addEventListener('click', function(ev){
+  ev.preventDefault();
+  alert('Add your latest CV PDF to this folder and link it here — e.g. href="Mira_Ghobrial_CV.pdf" with the download attribute.');
+});
+</script>
+</body>
+</html>
