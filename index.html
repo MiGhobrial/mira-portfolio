@@ -83,6 +83,7 @@ nav.scrolled{border-bottom-color:var(--line);}
 
 /* hero */
 .hero{min-height:100vh; display:flex; align-items:center; padding-top:100px;}
+.hero-inner{display:grid; grid-template-columns:1fr 340px; gap:60px; align-items:center; width:100%;}
 .eyebrow{
   display:inline-flex; align-items:center; gap:8px;
   font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal);
@@ -105,6 +106,47 @@ nav.scrolled{border-bottom-color:var(--line);}
 .stat .num .suffix{color:var(--teal);}
 .stat .label{font-size:0.82rem; color:var(--muted); margin-top:4px;}
 
+/* profile image */
+.profile-container{
+  display:flex; justify-content:center; align-items:center;
+}
+.profile-image-wrapper{
+  position:relative; width:300px; height:300px;
+}
+.profile-image{
+  width:100%; height:100%; object-fit:cover;
+  border-radius:50%;
+  border:3px solid var(--teal);
+  box-shadow:0 0 40px rgba(0,229,199,0.3);
+  position:relative; z-index:2;
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.profile-image:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 60px rgba(0,229,199,0.5);
+}
+.profile-glow{
+  position:absolute; inset:-12px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(0,229,199,0.35) 0%, transparent 70%);
+  z-index:1;
+  animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{opacity:0.6; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.06);}
+}
+.profile-ring{
+  position:absolute; inset:-20px;
+  border-radius:50%;
+  border:1px dashed rgba(0,229,199,0.25);
+  z-index:0;
+  animation:spin 20s linear infinite;
+}
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
 /* section headers */
 .section-head{margin-bottom:60px; max-width:680px;}
 .section-tag{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); margin-bottom:14px; display:block;}
@@ -122,6 +164,43 @@ nav.scrolled{border-bottom-color:var(--line);}
 }
 .fact .k{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
 .fact .v{margin-top:6px; font-size:0.98rem;}
+
+/* why hire me */
+.why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+.why-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:30px; transition:transform .3s, border-color .3s;
+  display:flex; flex-direction:column;
+}
+.why-card:hover{transform:translateY(-4px); border-color:var(--teal-dim);}
+.why-card .why-icon{
+  width:42px; height:42px; border-radius:10px; background:var(--teal-dim);
+  display:flex; align-items:center; justify-content:center; color:var(--teal); font-size:1.2rem;
+  margin-bottom:18px;
+}
+.why-card h3{font-size:1.15rem; margin-bottom:10px;}
+.why-card p{color:var(--muted); font-size:0.94rem; flex-grow:1;}
+
+/* tech chips */
+.tech-strip{margin-top:60px; text-align:center;}
+.tech-strip h3{
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal);
+  text-transform:uppercase; letter-spacing:0.05em; margin-bottom:24px;
+}
+.tech-chips{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
+.tech-chip{
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted);
+  border:1px solid var(--line); padding:8px 18px; border-radius:999px;
+  transition:all .3s; cursor:default;
+}
+.tech-chip:hover{
+  border-color:var(--teal); color:var(--teal);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,229,199,0.15);
+}
+
+/* why hire me CTA */
+.why-cta{text-align:center; margin-top:50px;}
 
 /* timeline (experience) */
 .timeline{position:relative; padding-left:40px; border-left:1px solid var(--line);}
@@ -216,12 +295,20 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 #toTop.show{opacity:1; pointer-events:auto;}
 #toTop:hover{transform:translateY(-3px);}
 
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr; text-align:center;}
+  .hero .actions{justify-content:center;}
+  .hero .stats{justify-content:center;}
+  .hero h1{max-width:100%;}
+  .hero p.lead{max-width:100%;}
+  .profile-image-wrapper{width:240px; height:240px; margin:30px auto 0;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+}
 @media (max-width:880px){
   .navlinks, .navcta .btn-ghost{display:none;}
   #menuToggle{display:block;}
-  .about-grid, .proj-grid, .skills-grid, .edu-grid{grid-template-columns:1fr;}
+  .about-grid, .proj-grid, .skills-grid, .edu-grid, .why-grid{grid-template-columns:1fr;}
   .contact-box{grid-template-columns:1fr; padding:36px; text-align:left;}
-  #spine{display:none;}
   .stats{gap:30px;}
 }
 </style>
@@ -236,6 +323,7 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
   <div class="brand"><span class="dot"></span>Mira Ghobrial</div>
   <div class="navlinks">
     <a href="#about">About</a>
+    <a href="#why-hire-me">Why Hire Me</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
@@ -244,26 +332,35 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
   </div>
   <div class="navcta">
     <a class="btn btn-ghost" href="#contact">Contact</a>
-    <a class="btn btn-primary" href="mailto:miraaghobrial@gmail.com">Hire me</a>
+    <a class="btn btn-primary" href="#why-hire-me">Why Hire Me?</a>
   </div>
 </nav>
 
 <header class="hero wrap">
-  <div>
-    <div class="eyebrow"><span class="pulse"></span>Available for new opportunities</div>
-    <h1>Data pipelines that move <span class="accent">fast</span>, stay <span class="accent">accurate</span>, and never wake anyone up.</h1>
-    <p class="lead">I'm Mira — a Data Engineer based in the West Midlands, UK. I design ETL/ELT pipelines, migrate legacy systems to the cloud, and build the dashboards that turn raw data into decisions, using Python, SQL, Azure and PySpark.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#projects">View Projects ↓</a>
-      <a class="btn btn-ghost" href="#contact">Contact Me</a>
-      <a class="btn btn-ghost" href="https://github.com/MiGhobrial" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="https://linkedin.com/in/mira-ghobrial" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>Available for new opportunities</div>
+      <h1>Data pipelines that move <span class="accent">fast</span>, stay <span class="accent">accurate</span>, and never wake anyone up.</h1>
+      <p class="lead">I'm Mira — a Data Engineer based in the West Midlands, UK. I design ETL/ELT pipelines, migrate legacy systems to the cloud, and build the dashboards that turn raw data into decisions, using Python, SQL, Azure and PySpark.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">View Projects ↓</a>
+        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        <a class="btn btn-ghost" href="https://github.com/MiGhobrial" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mira-ghobrial-b2709a185" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num" data-count="3">0<span class="suffix">+</span></div><div class="label">Years' Experience</div></div>
+        <div class="stat"><div class="num" data-count="30">0<span class="suffix">%</span></div><div class="label">Pipeline Runtime Cut</div></div>
+        <div class="stat"><div class="num" data-count="5">0</div><div class="label">Certifications</div></div>
+        <div class="stat"><div class="num" data-count="2">0</div><div class="label">Languages Spoken</div></div>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><div class="num" data-count="3">0<span class="suffix">+</span></div><div class="label">Years' Experience</div></div>
-      <div class="stat"><div class="num" data-count="30">0<span class="suffix">%</span></div><div class="label">Pipeline Runtime Cut</div></div>
-      <div class="stat"><div class="num" data-count="5">0</div><div class="label">Certifications</div></div>
-      <div class="stat"><div class="num" data-count="2">0</div><div class="label">Languages Spoken</div></div>
+    <div class="profile-container reveal">
+      <div class="profile-image-wrapper">
+        <img src="profile.jpeg" alt="Mira Ghobrial — Data Engineer" class="profile-image">
+        <div class="profile-glow"></div>
+        <div class="profile-ring"></div>
+      </div>
     </div>
   </div>
 </header>
@@ -289,10 +386,78 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
   </div>
 </section>
 
+<section id="why-hire-me">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">// 02 — Why Hire Me</span>
+      <h2>Why companies hire me</h2>
+      <p>Beyond technical skills, I focus on delivering reliable, scalable solutions that create measurable business value.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🚀</div>
+        <h3>Proven Data Engineering Experience</h3>
+        <p>Built enterprise-grade ETL pipelines, Azure Data Factory workflows and PySpark solutions across banking and healthcare environments.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">⚡</div>
+        <h3>Performance Focused</h3>
+        <p>Optimised SQL queries and distributed data processing, reducing pipeline runtime by 30% and improving reporting availability.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">☁️</div>
+        <h3>Cloud Migration</h3>
+        <p>Hands-on experience migrating legacy systems to Azure using Data Factory, Databricks and modern data engineering practices.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📊</div>
+        <h3>Business Impact</h3>
+        <p>Created dashboards and reporting solutions used by business stakeholders while helping improve operational performance through data-driven decisions.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🧠</div>
+        <h3>Fast Learner</h3>
+        <p>Quickly adapts to new technologies and has experience across Python, SQL, Azure, Streamlit, Power BI, WordPress and Odoo.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🤝</div>
+        <h3>Easy To Work With</h3>
+        <p>Strong communicator with experience working alongside technical teams, business stakeholders and healthcare clients.</p>
+      </div>
+    </div>
+    <div class="tech-strip reveal">
+      <h3>Core Technologies</h3>
+      <div class="tech-chips">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">SQL</span>
+        <span class="tech-chip">PySpark</span>
+        <span class="tech-chip">Azure</span>
+        <span class="tech-chip">Azure Data Factory</span>
+        <span class="tech-chip">Azure Databricks</span>
+        <span class="tech-chip">ADLS Gen2</span>
+        <span class="tech-chip">Power BI</span>
+        <span class="tech-chip">Streamlit</span>
+        <span class="tech-chip">Looker Studio</span>
+        <span class="tech-chip">Git</span>
+        <span class="tech-chip">GitHub</span>
+        <span class="tech-chip">WordPress</span>
+        <span class="tech-chip">Odoo</span>
+        <span class="tech-chip">Machine Learning</span>
+        <span class="tech-chip">ETL</span>
+        <span class="tech-chip">Data Migration</span>
+        <span class="tech-chip">Data Validation</span>
+      </div>
+    </div>
+    <div class="why-cta reveal">
+      <a class="btn btn-primary" href="#projects">View My Projects</a>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-tag">// 02 — Experience</span>
+      <span class="section-tag">// 03 — Experience</span>
       <h2>Where the pipelines were built</h2>
       <p>Three years moving from financial services into healthcare data — same discipline, different domain.</p>
     </div>
@@ -350,7 +515,7 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 <section id="projects">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-tag">// 03 — Projects</span>
+      <span class="section-tag">// 04 — Projects</span>
       <h2>Selected work</h2>
       <p>Real engagements from financial services, healthcare, and freelance client work.</p>
     </div>
@@ -398,7 +563,7 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 <section id="skills">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-tag">// 04 — Skills</span>
+      <span class="section-tag">// 05 — Skills</span>
       <h2>Tools of the trade</h2>
       <p>Built up across financial services and healthcare data engineering.</p>
     </div>
@@ -446,7 +611,7 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 <section id="education">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="section-tag">// 05 — Education & Certifications</span>
+      <span class="section-tag">// 06 — Education & Certifications</span>
       <h2>Foundation & continued learning</h2>
     </div>
     <div class="edu-grid">
@@ -479,8 +644,8 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
       <div class="contact-links">
         <a href="mailto:miraaghobrial@gmail.com">✉ miraaghobrial@gmail.com</a>
         <a href="tel:+447429939100">☎ +44 7429 939100</a>
-        <a href="https://linkedin.com/in/mira-ghobrial" target="_blank" rel="noopener">in LinkedIn</a>
-        <a href="https://github.com/MiGhobrial" target="_blank" rel="noopener">⌥ GitHub</a>
+        <a href="https://www.linkedin.com/in/mira-ghobrial-b2709a185" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
+        <a href="https://github.com/MiGhobrial" target="_blank" rel="noopener noreferrer">⌥ GitHub</a>
         <a href="#" id="cvDownload">⬇ Download CV</a>
       </div>
     </div>
@@ -494,7 +659,7 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 <div id="toTop">↑</div>
 
 <script>
-// nav scroll state + progress + spine fill
+// nav scroll state + progress
 const navEl = document.getElementById('nav');
 const progress = document.getElementById('progress');
 const toTop = document.getElementById('toTop');
@@ -558,7 +723,7 @@ const countIo = new IntersectionObserver((entries)=>{
 },{threshold:0.6});
 counters.forEach(c=>countIo.observe(c));
 
-// mobile nav (simple toggle fallback — links still reachable via scroll)
+// smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener('click', function(ev){
     const id = this.getAttribute('href');
