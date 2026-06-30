@@ -56,15 +56,6 @@ section{position:relative; padding:120px 0;}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* pipeline spine — the signature element */
-#spine{
-  position:fixed; left:50%; top:0; width:2px; height:100%;
-  transform:translateX(-50%); z-index:2; pointer-events:none;
-}
-#spine svg{position:absolute; left:50%; top:0; transform:translateX(-50%); height:100%; width:2px; overflow:visible;}
-#spine path{fill:none; stroke:var(--line); stroke-width:2;}
-#spine .fill{stroke:var(--teal); stroke-dasharray:1 1; filter:drop-shadow(0 0 6px rgba(0,229,199,0.6));}
-
 /* nav */
 nav{
   position:fixed; top:0; left:0; right:0; z-index:50;
@@ -240,13 +231,6 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 <div class="aurora"></div>
 <div class="grain"></div>
 <div id="progress"></div>
-
-<div id="spine">
-  <svg preserveAspectRatio="none" viewBox="0 0 2 1000">
-    <path d="M1,0 L1,1000"/>
-    <path class="fill" id="spineFill" d="M1,0 L1,1000"/>
-  </svg>
-</div>
 
 <nav id="nav">
   <div class="brand"><span class="dot"></span>Mira Ghobrial</div>
@@ -513,7 +497,6 @@ footer{padding:50px 0; border-top:1px solid var(--line); text-align:center; colo
 // nav scroll state + progress + spine fill
 const navEl = document.getElementById('nav');
 const progress = document.getElementById('progress');
-const spineFill = document.getElementById('spineFill');
 const toTop = document.getElementById('toTop');
 
 function onScroll(){
@@ -523,10 +506,6 @@ function onScroll(){
   progress.style.width = pct + '%';
   navEl.classList.toggle('scrolled', scrolled > 20);
   toTop.classList.toggle('show', scrolled > 600);
-  if(spineFill){
-    const len = 1000;
-    spineFill.setAttribute('stroke-dasharray', (len*pct/100) + ' ' + len);
-  }
 }
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
